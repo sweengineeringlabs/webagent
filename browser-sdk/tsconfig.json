@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["bun-types", "node"]
+  },
+  "files": [
+    "index.ts",
+    "browser.ts",
+    "page.ts",
+    "element.ts",
+    "cdp_client.ts",
+    "manager.ts",
+    "locator.ts",
+    "types.ts",
+    "route.ts",
+    "screenshot.ts",
+    "video_encoder.ts",
+    "error.ts",
+    "platform.ts",
+    "server.ts",
+    "cdp_bridge_native.ts",
+    "jsc-globals.d.ts"
+  ]
+}
