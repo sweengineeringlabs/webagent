@@ -1,5 +1,5 @@
 {
   "name": "@sweengineeringlabs/webagent",
   "private": true,
-  "workspaces": ["browser-sdk"]
+  "workspaces": ["browser-sdk", "dom-agent"]
 }
