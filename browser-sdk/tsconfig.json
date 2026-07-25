@@ -14,6 +14,7 @@
     "page.ts",
     "element.ts",
     "cdp_client.ts",
+    "shadow_query.ts",
     "manager.ts",
     "locator.ts",
     "types.ts",

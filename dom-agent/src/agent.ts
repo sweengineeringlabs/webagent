@@ -1,4 +1,4 @@
-import { CdpClient, Locator, Page } from "@sweengineeringlabs/browser-sdk";
+import { CdpClient, Locator, Page, shadowPiercingQueryAllExpr } from "@sweengineeringlabs/browser-sdk";
 import {
   DefaultDomProcessor,
   DdasMap, ActionResult, ActionLogEntry,
@@ -66,7 +66,7 @@ export class DomAgent {
   scanLiveDomTypes(): Record<string, string> {
     let js: string =
       "(function() {" +
-      "  var nodes = document.querySelectorAll('[data-ddas-id]');" +
+      "  var nodes = " + shadowPiercingQueryAllExpr("[data-ddas-id]") + ";" +
       "  var types = {};" +
       "  for (var i = 0; i < nodes.length; i++) {" +
       "    var el = nodes[i];" +

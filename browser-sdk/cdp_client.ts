@@ -27,6 +27,7 @@ import {
   SCREENSHOT_PNG, CdpEvent,
 } from "./types";
 import { BrowserError, browserError, ERR_CDP, ERR_JAVASCRIPT } from "./error";
+import { shadowPiercingQueryExpr } from "./shadow_query";
 
 // ---------------------------------------------------------------------------
 // Native FFI boundary — jst_ws_* injected by Cranelift at compile time.
@@ -689,7 +690,7 @@ export class CdpClient {
   getBoundingRect(selector: string): BoundingBox {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(selector) + ";" +
       "if (!el) return '__NOT_FOUND__';" +
       "var r = el.getBoundingClientRect();" +
       "return JSON.stringify({ x: r.x, y: r.y, width: r.width, height: r.height });" +

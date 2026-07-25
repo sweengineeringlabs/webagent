@@ -72,6 +72,9 @@ export {
 // CDP client (Node-only)
 export { CdpClient } from "./cdp_client";
 
+// Shadow-piercing query helpers (Node-only in practice, WASM-safe)
+export { shadowPiercingQueryExpr, shadowPiercingQueryAllExpr } from "./shadow_query";
+
 // Manager (Node-only)
 export {
   LaunchConfig, defaultLaunchConfig, BrowserProcess,

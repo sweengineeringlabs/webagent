@@ -5,6 +5,7 @@ import { execSync, spawnSync } from "child_process";
 import { writeFileSync, mkdirSync, existsSync } from "fs";
 import { join } from "path";
 import { CdpClient, escapeForJs } from "./cdp_client";
+import { shadowPiercingQueryExpr } from "./shadow_query";
 import { Element } from "./element";
 import {
   BoundingBox, Viewport, NavigateResult, SCREENSHOT_PNG,
@@ -198,7 +199,7 @@ export class Page {
   querySelector(selector: string): Element | null {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(selector) + ";" +
       "return el ? 'found' : 'null';" +
       "})()";
     let result: string = this.cdp.evaluate(js);

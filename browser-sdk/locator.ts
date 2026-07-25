@@ -2,6 +2,7 @@
 // Node-only (uses CdpClient).
 
 import { CdpClient, escapeForJs } from "./cdp_client";
+import { shadowPiercingQueryExpr, shadowPiercingQueryAllExpr } from "./shadow_query";
 import { Element } from "./element";
 
 // ---------------------------------------------------------------------------
@@ -198,7 +199,7 @@ export class Locator {
   count(): number {
     let js: string =
       "(function() {" +
-      "return document.querySelectorAll('" + escapeForJs(this.selector) + "').length;" +
+      "return " + shadowPiercingQueryAllExpr(this.selector) + ".length;" +
       "})()";
     let result: string = this.cdp.evaluate(js);
     let n: number = parseInt(result, 10);
@@ -227,11 +228,15 @@ export class Locator {
     }
 
     if (hasTextFilter === "" && hasNth < 0 && !wantLast && !wantVisible) {
-      // Simple case
-      return "(function() { var el = document.querySelector('" + escapeForJs(this.selector) + "'); return el ? 'ok' : 'null'; })()";
+      // Simple case — shadow-piercing: resolvedSelector() returns this.selector
+      // unchanged on 'ok', so Element re-resolves it the same shadow-piercing
+      // way (see element.ts). Not shadow-aware: the filtered case below, since
+      // its "matched[i]" index is only reconstructible as a light-DOM
+      // :nth-child on this.selector — DDAS id lookups never apply filters.
+      return "(function() { var el = " + shadowPiercingQueryExpr(this.selector) + "; return el ? 'ok' : 'null'; })()";
     }
 
-    // Complex case: find all, filter
+    // Complex case: find all, filter (light-DOM only — see note above)
     return "(function() {" +
       "var all = document.querySelectorAll('" + escapeForJs(this.selector) + "');" +
       "var matched = [];" +

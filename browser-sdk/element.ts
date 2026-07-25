@@ -2,6 +2,7 @@
 // Node-only (uses CdpClient).
 
 import { CdpClient, escapeForJs } from "./cdp_client";
+import { shadowPiercingQueryExpr } from "./shadow_query";
 import { spawnSync } from "child_process";
 import { BoundingBox } from "./types";
 
@@ -64,7 +65,7 @@ export class Element {
   focus(): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return 'not_found';" +
       "el.focus();" +
       "return 'ok';" +
@@ -77,7 +78,7 @@ export class Element {
   fill(value: string): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return 'not_found';" +
       "el.focus();" +
       "el.value = '';" +
@@ -112,7 +113,7 @@ export class Element {
   clear(): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return 'not_found';" +
       "el.value = '';" +
       "el.dispatchEvent(new Event('input', { bubbles: true }));" +
@@ -126,7 +127,7 @@ export class Element {
   check(): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return 'not_found';" +
       "if (!el.checked) el.click();" +
       "return 'ok';" +
@@ -139,7 +140,7 @@ export class Element {
   uncheck(): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return 'not_found';" +
       "if (el.checked) el.click();" +
       "return 'ok';" +
@@ -152,7 +153,7 @@ export class Element {
   selectOption(value: string): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return 'not_found';" +
       "el.value = " + JSON.stringify(value) + ";" +
       "el.dispatchEvent(new Event('change', { bubbles: true }));" +
@@ -170,7 +171,7 @@ export class Element {
   textContent(): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return '__NOT_FOUND__';" +
       "return el.textContent || '';" +
       "})()";
@@ -182,7 +183,7 @@ export class Element {
   innerText(): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return '__NOT_FOUND__';" +
       "return el.innerText || '';" +
       "})()";
@@ -194,7 +195,7 @@ export class Element {
   innerHTML(): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return '__NOT_FOUND__';" +
       "return el.innerHTML || '';" +
       "})()";
@@ -206,7 +207,7 @@ export class Element {
   inputValue(): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return '__NOT_FOUND__';" +
       "return el.value || '';" +
       "})()";
@@ -218,7 +219,7 @@ export class Element {
   getAttribute(name: string): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return '__NOT_FOUND__';" +
       "var v = el.getAttribute('" + escapeForJs(name) + "');" +
       "return v === null ? '__NULL__' : v;" +
@@ -232,7 +233,7 @@ export class Element {
   getProperty(name: string): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return '__NOT_FOUND__';" +
       "var v = el['" + escapeForJs(name) + "'];" +
       "if (v === undefined || v === null) return '';" +
@@ -250,7 +251,7 @@ export class Element {
   isVisible(): boolean {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return 'false';" +
       "var s = window.getComputedStyle(el);" +
       "if (s.display === 'none' || s.visibility === 'hidden' || s.opacity === '0') return 'false';" +
@@ -267,7 +268,7 @@ export class Element {
   isEnabled(): boolean {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return 'false';" +
       "return el.disabled ? 'false' : 'true';" +
       "})()";
@@ -281,7 +282,7 @@ export class Element {
   isChecked(): boolean {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return 'false';" +
       "return el.checked ? 'true' : 'false';" +
       "})()";
@@ -377,7 +378,7 @@ export class Element {
   setInputFiles(files: string[]): string {
     let js: string =
       "(function() {" +
-      "var el = document.querySelector('" + escapeForJs(this.selector) + "');" +
+      "var el = " + shadowPiercingQueryExpr(this.selector) + ";" +
       "if (!el) return 'not_found';" +
       "return el.tagName.toLowerCase() === 'input' && el.type === 'file' ? 'ok' : 'not_file';" +
       "})()";
